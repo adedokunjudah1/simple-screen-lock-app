@@ -4,7 +4,7 @@
     <!--
       The only special permission this app uses is Accessibility.
       VIBRATE and POST_NOTIFICATIONS are normal Android requirements for the
-      optional vibration toggle and for the "Tap to Lock Screen" notification.
+      optional vibration toggle and for the Tap to Lock Screen notification.
       No internet, no storage, no camera, no overlay, no device admin.
     -->
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -36,7 +36,19 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
-        <!-- Settings are reached with the long-press shortcut "Open Settings". -->
+        <!--
+          Invisible activity used by the home screen widget.
+          Widgets cannot open an activity from a broadcast on Android 10 and
+          newer, so the widget opens this transparent activity instead.
+        -->
+        <activity
+            android:name=".LockActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@style/Theme.SimpleScreenLock.Invisible" />
+
+        <!-- Settings are reached with the long-press shortcut Open Settings. -->
         <activity
             android:name=".SettingsActivity"
             android:exported="true"
@@ -69,7 +81,7 @@
                 android:resource="@xml/lock_widget_info" />
         </receiver>
 
-        <!-- Quick Settings tile: "Lock Screen". -->
+        <!-- Quick Settings tile: Lock Screen. -->
         <service
             android:name=".LockTileService"
             android:exported="true"
