@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Accessibility configuration for Simple Screen Lock.
+  canRetrieveWindowContent is false: the service cannot read your screen.
+  flagRequestAccessibilityButton lets the user put the lock on the
+  Accessibility Button (the floating button / gesture).
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRequestAccessibilityButton"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/accessibility_description"
+    android:summary="@string/accessibility_summary"
+    android:notificationTimeout="100" />
