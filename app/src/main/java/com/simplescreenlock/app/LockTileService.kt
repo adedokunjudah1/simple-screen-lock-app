@@ -7,7 +7,7 @@ import android.service.quicksettings.TileService
 import android.widget.Toast
 
 /**
- * Quick Settings tile "Lock Screen".
+ * Quick Settings tile Lock Screen.
  * One tap turns the screen off. The tile can be turned off in Settings.
  */
 class LockTileService : TileService() {

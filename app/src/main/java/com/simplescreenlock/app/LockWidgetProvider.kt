@@ -10,7 +10,7 @@ import android.widget.RemoteViews
 /**
  * The 1x1 home screen widget.
  *
- * One tap locks the screen. The tap opens the invisible [LockActivity], which
+ * One tap locks the screen. The tap opens the invisible LockActivity, which
  * locks at once and closes. This works even when the app process was not
  * running, and it does not show the app on the screen.
  */
