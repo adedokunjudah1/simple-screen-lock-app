@@ -20,6 +20,7 @@ phone settings.
 | Feature | How it works |
 | --- | --- |
 | One tap to lock | Tap the app icon. The screen locks and the app closes itself. |
+| Home screen widget | Small 1x1 widget with a lock icon. One tap locks. No need to open the app. |
 | Quick Settings tile | Tile named **"Lock Screen"** with a lock icon. Tap it to lock. |
 | Notification | Silent, low-priority notification: "Tap to Lock Screen" with a **Lock Now** button. Can be turned off. |
 | Long-press shortcuts | **Lock Screen**, **Lock with Vibration**, **Open Settings**. |
@@ -89,7 +90,7 @@ If you do not see the option, your phone model does not support double-tap to wa
 4. Download **simple-screen-lock-apk**.
 5. Unzip it. Inside is `app-debug.apk`.
 6. Copy the APK to your phone and install it. Allow "Install unknown apps" for
-your browser or file manager when the phone asks.
+   your browser or file manager when the phone asks.
 
 You can also start a new build yourself: **Actions > Build APK > Run workflow**.
 
@@ -121,7 +122,23 @@ unavailable.
 
 ---
 
-## 6 How to Use Shortcuts
+## 6 Add the Home Screen Widget
+
+1. Long-press an empty space on your home screen.
+2. Tap **Widgets**.
+3. Find **Simple Screen Lock** in the list.
+4. Drag the lock icon to your home screen. It uses one small square (1x1).
+5. Tap the widget to lock the screen.
+
+On itel, Tecno and Infinix phones, the widget list may be in the
+home screen **edit mode**. Tap **Widgets** there.
+
+Android 9 or newer is needed to lock from the widget. The widget works when
+Accessibility is on. If Accessibility is off, a tap opens the setup screen.
+
+---
+
+## 7 How to Use Shortcuts
 
 1. Long-press the **Simple Screen Lock** icon on your home screen or app drawer.
 2. Choose one:
@@ -131,7 +148,7 @@ unavailable.
 
 ---
 
-## 7 How to Uninstall
+## 8 How to Uninstall
 
 Android blocks uninstalling an app while its Accessibility service is on.
 
@@ -142,17 +159,18 @@ Android blocks uninstalling an app while its Accessibility service is on.
 
 ---
 
-## 8 Battery
+## 9 Battery
 
 - No foreground service.
 - No timers, no loops, no location, no internet.
 - No WakeLock and no touch sensor kept on.
 - The app wakes for about one second to ask Android to lock, then it sleeps.
-- The debug APK is about 3.3 MB, well under 5 MB.
+- The widget has no update timer (`updatePeriodMillis="0"`), so it does not wake the phone.
+- The APK is a small debug build, well under 5 MB.
 
 ---
 
-## 9 Build It Yourself
+## 10 Build It Yourself
 
 ```bash
 ./gradlew assembleDebug
@@ -176,12 +194,16 @@ works the same on a laptop and in GitHub Actions.
 
 ```
 app/src/main/java/com/simplescreenlock/app/
-  MainActivity.kt             one-tap lock + the "One Permission Needed" screen
+  MainActivity.kt            one-tap lock + the "One Permission Needed" screen
   LockAccessibilityService.kt the only service; also holds ScreenLocker
-  LockTileService.kt          Quick Settings tile "Lock Screen"
-  LockNotificationHelper.kt   the silent notification
-  SettingsActivity.kt         toggles, double-tap guide, About, Uninstall
-  Prefs.kt                    the five saved toggles
+  LockTileService.kt         Quick Settings tile "Lock Screen"
+  LockWidgetProvider.kt      1x1 home screen widget
+  LockNotificationHelper.kt  the silent notification
+  SettingsActivity.kt        toggles, double-tap guide, About, Uninstall
+  Prefs.kt                   the five saved toggles
+
+app/src/main/res/layout/widget_lock.xml
+app/src/main/res/xml/lock_widget_info.xml
 ```
 
 ---
@@ -189,5 +211,4 @@ app/src/main/java/com/simplescreenlock/app/
 ## Tested device
 
 Built and written for a 32-bit Android Go phone, for example **itel A50C
-(A669L)**, Android 14, Unisoc T603. The APK has no native code and supports both
-32-bit and 64-bit phones.
+(A669L)**, Android 14, Unisoc T603. The APK supports both 32-bit and 64-bit phones.
