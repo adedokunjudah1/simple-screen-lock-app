@@ -1,6 +1,7 @@
 package com.simplescreenlock.app
 
 import android.graphics.drawable.Icon
+import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.widget.Toast
@@ -35,7 +36,13 @@ class LockTileService : TileService() {
 
         val locked = ScreenLocker.lock(this)
         if (!locked) {
-            Toast.makeText(this, R.string.msg_android_9_needed, Toast.LENGTH_LONG).show()
+            // Accessibility is off, or this phone is older than Android 9.
+            val message = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+                R.string.msg_android_9_needed
+            } else {
+                R.string.msg_accessibility_off
+            }
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show()
         }
     }
 }
