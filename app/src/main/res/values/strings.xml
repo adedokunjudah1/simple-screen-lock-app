@@ -6,7 +6,7 @@
     <string name="permission_title">One Permission Needed</string>
     <string name="permission_body">Allow Accessibility to lock your screen. We do not read your screen, collect data, or track you.</string>
     <string name="enable_accessibility">Enable Accessibility</string>
-    <string name="permission_hint">Phone settings > Accessibility > Downloaded apps > Simple Screen Lock. Then turn it on. On itel, Tecno and Infinix, look for "Accessibility" in Settings.</string>
+    <string name="permission_hint">Phone settings &gt; Accessibility &gt; Downloaded apps &gt; Simple Screen Lock. Then turn it on. On itel, Tecno and Infinix, look for "Accessibility" in Settings.</string>
 
     <!-- Accessibility service -->
     <string name="accessibility_summary">Lock the screen with one tap.</string>
@@ -21,6 +21,10 @@
 
     <!-- Quick Settings tile -->
     <string name="tile_label">Lock Screen</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_label">Lock Screen</string>
+    <string name="widget_description">One tap locks the screen.</string>
 
     <!-- App shortcuts -->
     <string name="shortcut_lock_short">Lock Screen</string>
@@ -44,13 +48,13 @@
     <string name="double_tap_title">Double-Tap to Wake</string>
     <string name="double_tap_body">Your phone can wake when you double-tap the black screen. This is a system feature, not an app feature. Tap below to turn it on in your phone settings.</string>
     <string name="double_tap_button">Enable Double-Tap to Wake</string>
-    <string name="double_tap_brands">On Tecno / Infinix: Settings > Display > Double-tap to wake. On Samsung: Settings > Display > Tap to wake / Double tap to turn on screen. On Xiaomi: Settings > Display > Double tap to wake.</string>
+    <string name="double_tap_brands">On Tecno / Infinix: Settings &gt; Display &gt; Double-tap to wake. On Samsung: Settings &gt; Display &gt; Tap to wake / Double tap to turn on screen. On Xiaomi: Settings &gt; Display &gt; Double tap to wake.</string>
     <string name="double_tap_unsupported">If you don\'t see the option, your phone model does not support double-tap to wake.</string>
 
     <!-- Info dialogs -->
     <string name="button_uninstall">How to Uninstall</string>
     <string name="uninstall_title">How to Uninstall</string>
-    <string name="uninstall_body">1. Open Settings > Accessibility > Downloaded apps.\n\n2. Turn off Simple Screen Lock.\n\n3. Go to Settings > Apps > Simple Screen Lock and tap Uninstall.\n\nAndroid asks you to turn off Accessibility before it removes the app. This is normal.</string>
+    <string name="uninstall_body">1. Open Settings &gt; Accessibility &gt; Downloaded apps.\n\n2. Turn off Simple Screen Lock.\n\n3. Go to Settings &gt; Apps &gt; Simple Screen Lock and tap Uninstall.\n\nAndroid asks you to turn off Accessibility before it removes the app. This is normal.</string>
 
     <string name="button_about">About</string>
     <string name="about_title">About Simple Screen Lock</string>
@@ -61,5 +65,5 @@
     <string name="msg_lock_on_tap_off">Lock on App Icon Tap is off. Use the app shortcut to open Settings.</string>
     <string name="msg_accessibility_on">Accessibility is on. Tap the app icon to lock the screen.</string>
     <string name="msg_settings_not_found">Could not open phone settings.</string>
-    <string name="msg_notifications_blocked">Notifications are blocked. Turn them on in Settings > Apps > Simple Screen Lock > Notifications.</string>
+    <string name="msg_notifications_blocked">Notifications are blocked. Turn them on in Settings &gt; Apps &gt; Simple Screen Lock &gt; Notifications.</string>
 </resources>

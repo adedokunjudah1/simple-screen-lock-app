@@ -56,6 +56,19 @@
                 android:resource="@xml/accessibility_service_config" />
         </service>
 
+        <!-- 1x1 home screen widget: one tap locks the screen. -->
+        <receiver
+            android:name=".LockWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/lock_widget_info" />
+        </receiver>
+
         <!-- Quick Settings tile: "Lock Screen". -->
         <service
             android:name=".LockTileService"
