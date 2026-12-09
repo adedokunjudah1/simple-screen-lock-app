@@ -6,11 +6,16 @@
     <string name="permission_title">One Permission Needed</string>
     <string name="permission_body">Allow Accessibility to lock your screen. We do not read your screen, collect data, or track you.</string>
     <string name="enable_accessibility">Enable Accessibility</string>
-    <string name="permission_hint">Phone settings &gt; Accessibility &gt; Downloaded apps &gt; Simple Screen Lock. Then turn it on. On itel, Tecno and Infinix, look for "Accessibility" in Settings.</string>
+    <string name="permission_hint">Phone settings > Accessibility > Downloaded apps > Simple Screen Lock. Then turn it on. On itel, Tecno and Infinix, look for Accessibility in Settings.\n\nIf you see Restricted setting, tap Allow Restricted Settings below first.</string>
+
+    <!-- Android 13+ restricted settings -->
+    <string name="restricted_title">Restricted Setting: How to Fix</string>
+    <string name="restricted_body">Android 13 and newer block Accessibility for apps that do not come from Play Store. This is a security rule from Android, not a fault in the app.\n\nTo allow it:\n\n1. Go to Settings > Apps > Simple Screen Lock.\n\n2. Tap the three dots at the top right of the App info screen.\n\n3. Tap Allow restricted settings.\n\n4. Go back to Accessibility and turn Simple Screen Lock on.\n\nOn itel, Tecno and Infinix: Settings > Apps > App info > Simple Screen Lock, then the three dots at the top right.\n\nSome phones do not show the three dots. Then open Accessibility again and turn the app on after a phone restart.</string>
+    <string name="restricted_button">Allow Restricted Settings</string>
 
     <!-- Accessibility service -->
     <string name="accessibility_summary">Lock the screen with one tap.</string>
-    <string name="accessibility_description">Simple Screen Lock uses Accessibility for one action only: turning the screen off when you tap the app icon, the notification, the Quick Settings tile or the shortcut. It does not read screen content, does not collect data and has no internet access.</string>
+    <string name="accessibility_description">Simple Screen Lock uses Accessibility for one action only: turning the screen off when you tap the app icon, the widget, the notification, the Quick Settings tile or the shortcut. It does not read screen content, does not collect data and has no internet access.</string>
 
     <!-- Notification -->
     <string name="channel_name">Lock shortcut</string>
@@ -46,24 +51,25 @@
     <!-- Double-tap to wake guide -->
     <string name="double_tap_section">Double-Tap to Wake Screen</string>
     <string name="double_tap_title">Double-Tap to Wake</string>
-    <string name="double_tap_body">Your phone can wake when you double-tap the black screen. This is a system feature, not an app feature. Tap below to turn it on in your phone settings.</string>
-    <string name="double_tap_button">Enable Double-Tap to Wake</string>
-    <string name="double_tap_brands">On Tecno / Infinix: Settings &gt; Display &gt; Double-tap to wake. On Samsung: Settings &gt; Display &gt; Tap to wake / Double tap to turn on screen. On Xiaomi: Settings &gt; Display &gt; Double tap to wake.</string>
-    <string name="double_tap_unsupported">If you don\'t see the option, your phone model does not support double-tap to wake.</string>
+    <string name="double_tap_body">Double-tap to wake is a phone feature, not an app feature. No app can add it, because a sleeping screen does not send touch to apps. It needs support inside the phone hardware.\n\nLook for Double tap to wake in your phone settings. Also type double tap in the search box at the top of Settings.</string>
+    <string name="double_tap_button">Open Display Settings</string>
+    <string name="double_tap_brands">itel / Tecno / Infinix: Settings > Smart assistance > Smart motion, or Settings > Display.\n\nSamsung: Settings > Display > Double tap to turn on screen.\n\nXiaomi / Redmi: Settings > Display > Double tap to wake.</string>
+    <string name="double_tap_unsupported">If the option is not in your phone, your phone model does not have it, and no app can add it. Many Android Go phones do not have it. You can still lock with one tap on the home screen widget.</string>
 
     <!-- Info dialogs -->
     <string name="button_uninstall">How to Uninstall</string>
     <string name="uninstall_title">How to Uninstall</string>
-    <string name="uninstall_body">1. Open Settings &gt; Accessibility &gt; Downloaded apps.\n\n2. Turn off Simple Screen Lock.\n\n3. Go to Settings &gt; Apps &gt; Simple Screen Lock and tap Uninstall.\n\nAndroid asks you to turn off Accessibility before it removes the app. This is normal.</string>
+    <string name="uninstall_body">1. Open Settings > Accessibility > Downloaded apps.\n\n2. Turn off Simple Screen Lock.\n\n3. Go to Settings > Apps > Simple Screen Lock and tap Uninstall.\n\nAndroid asks you to turn off Accessibility before it removes the app. This is normal.</string>
 
     <string name="button_about">About</string>
     <string name="about_title">About Simple Screen Lock</string>
-    <string name="about_body">Version %1$s\n\nOne job: lock the screen.\n\nUnlock with your phone\'s Fingerprint, Face, PIN or Pattern. This app uses your system\'s secure lock.\n\nOne special permission: Accessibility. No internet, no data collection, no ads, no battery drain. Double-tap to wake is a phone feature, not an app feature.</string>
+    <string name="about_body">Version %1$s\n\nOne job: lock the screen.\n\nUnlock with the phone Fingerprint, Face, PIN or Pattern. This app uses the system secure lock.\n\nOne special permission: Accessibility. No internet, no data collection, no ads, no battery drain. Double-tap to wake is a phone feature, not an app feature.</string>
 
     <!-- Messages -->
     <string name="msg_android_9_needed">This phone needs Android 9 or newer to lock the screen from an app.</string>
     <string name="msg_lock_on_tap_off">Lock on App Icon Tap is off. Use the app shortcut to open Settings.</string>
     <string name="msg_accessibility_on">Accessibility is on. Tap the app icon to lock the screen.</string>
+    <string name="msg_accessibility_off">Accessibility is off. Turn on Simple Screen Lock in Settings > Accessibility.</string>
     <string name="msg_settings_not_found">Could not open phone settings.</string>
-    <string name="msg_notifications_blocked">Notifications are blocked. Turn them on in Settings &gt; Apps &gt; Simple Screen Lock &gt; Notifications.</string>
+    <string name="msg_notifications_blocked">Notifications are blocked. Turn them on in Settings > Apps > Simple Screen Lock > Notifications.</string>
 </resources>
