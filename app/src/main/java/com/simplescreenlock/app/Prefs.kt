@@ -12,14 +12,14 @@ import androidx.core.app.NotificationManagerCompat
  */
 object Prefs {
 
-    private const val FILE = \"simple_screen_lock_prefs\"
+    private const val FILE = "simple_screen_lock_prefs"
 
-    private const val KEY_LOCK_ON_LAUNCH = \"lock_on_launch\"
-    private const val KEY_SHOW_NOTIFICATION = \"show_notification\"
-    private const val KEY_SHOW_TILE = \"show_tile\"
-    private const val KEY_VIBRATE = \"vibrate_on_lock\"
-    private const val KEY_SOUND = \"play_lock_sound\"
-    private const val KEY_NOTIFICATIONS_ASKED = \"notifications_asked\"
+    private const val KEY_LOCK_ON_LAUNCH = "lock_on_launch"
+    private const val KEY_SHOW_NOTIFICATION = "show_notification"
+    private const val KEY_SHOW_TILE = "show_tile"
+    private const val KEY_VIBRATE = "vibrate_on_lock"
+    private const val KEY_SOUND = "play_lock_sound"
+    private const val KEY_NOTIFICATIONS_ASKED = "notifications_asked"
 
     private fun store(context: Context): SharedPreferences =
         context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
