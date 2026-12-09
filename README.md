@@ -21,12 +21,12 @@ phone settings.
 | --- | --- |
 | One tap to lock | Tap the app icon. The screen locks and the app closes itself. |
 | Home screen widget | Small 1x1 widget with a lock icon. One tap locks. No need to open the app. |
-| Quick Settings tile | Tile named **"Lock Screen"** with a lock icon. Tap it to lock. |
-| Notification | Silent, low-priority notification: "Tap to Lock Screen" with a **Lock Now** button. Can be turned off. |
+| Quick Settings tile | Tile named **Lock Screen** with a lock icon. Tap it to lock. |
+| Notification | Silent, low-priority notification: Tap to Lock Screen, with a **Lock Now** button. Can be turned off. |
 | Long-press shortcuts | **Lock Screen**, **Lock with Vibration**, **Open Settings**. |
 | Accessibility Button | In **Settings > Accessibility > Accessibility button**, choose **Simple Screen Lock**. Tap the button to lock. This uses the official Android accessibility button API. |
-| Double-Tap to Wake | Guide only. A button opens your phone's Display settings. The app does not fake it. |
-| Fingerprint / Face unlock | Done by your phone's system lock screen, not by the app. |
+| Double-Tap to Wake | Guide only. A button opens your phone Display settings. The app does not fake it. |
+| Fingerprint / Face unlock | Done by your phone system lock screen, not by the app. |
 
 ### Settings screen
 
@@ -54,9 +54,10 @@ turning the screen off (`GLOBAL_ACTION_LOCK_SCREEN`).
 The manifest also declares two normal Android permissions that the optional
 features need. Neither one asks for your data:
 
-- `VIBRATE` – for the optional **Vibrate on Lock** toggle.
-- `POST_NOTIFICATIONS` – Android 13+ needs this to show the optional
-  "Tap to Lock Screen" notification. The app asks only when you turn that toggle on.
+- `VIBRATE` for the optional **Vibrate on Lock** toggle.
+- `POST_NOTIFICATIONS`: Android 13+ needs this to show the optional
+  Tap to Lock Screen notification. The app asks once, on the first launch,
+  when the notification toggle is on.
 
 **Locking needs Android 9 (API 28) or newer**, because that is when Android added
 the lock-screen action for apps. On older phones the app tells you so.
@@ -65,20 +66,24 @@ the lock-screen action for apps. On older phones the app tells you so.
 
 ## 2 Double-Tap to Wake Guide
 
-Your phone can wake when you double-tap the black screen. This is a **system
-feature, not an app feature**. Android does not let apps detect taps while the
-screen is off, so this app does not try.
+Double-tap to wake is a **system feature, not an app feature**. A sleeping
+screen does not send touch to apps, so no normal app can add this. It needs
+support in the phone hardware. This app does not fake it, and it does not keep
+the touch sensor on.
 
-In **Settings > Double-Tap to Wake Screen**, tap **Enable Double-Tap to Wake**.
-The app opens **Phone settings > Display**, where you turn the feature on.
+In **Settings > Double-Tap to Wake Screen**, tap **Open Display Settings**.
 
 Where to look:
 
-- **Tecno / Infinix / itel**: Settings > Display > Double-tap to wake
-- **Samsung**: Settings > Display > Tap to wake / Double tap to turn on screen
-- **Xiaomi**: Settings > Display > Double tap to wake
+- **itel / Tecno / Infinix**: Settings > **Smart assistance > Smart motion**, or
+  Settings > Display
+- **Samsung**: Settings > Display > Double tap to turn on screen
+- **Xiaomi / Redmi**: Settings > Display > Double tap to wake
+- Any phone: type **double tap** in the search box at the top of Settings
 
-If you do not see the option, your phone model does not support double-tap to wake.
+The itel A50C and most Android Go phones do not have this option. If you do not
+see it, your phone model does not support it, and no app can add it. Use the
+home screen widget instead: one tap locks, and waking is not needed.
 
 ---
 
@@ -89,7 +94,7 @@ If you do not see the option, your phone model does not support double-tap to wa
 3. Scroll to **Artifacts** at the bottom of the run page.
 4. Download **simple-screen-lock-apk**.
 5. Unzip it. Inside is `app-debug.apk`.
-6. Copy the APK to your phone and install it. Allow "Install unknown apps" for
+6. Copy the APK to your phone and install it. Allow install unknown apps for
    your browser or file manager when the phone asks.
 
 You can also start a new build yourself: **Actions > Build APK > Run workflow**.
@@ -106,6 +111,27 @@ You can also start a new build yourself: **Actions > Build APK > Run workflow**.
 
 On itel, Tecno and Infinix phones (itelOS / HiOS / XOS), the path is:
 **Settings > Accessibility > Downloaded apps > Simple Screen Lock**.
+
+### Restricted setting: Android 13 and newer
+
+Android blocks Accessibility for apps that are not installed from Play Store.
+The switch may show **Restricted setting: For your security, this setting is
+currently unavailable.** That is why nothing locks: the notification, the
+shortcuts, the tile and the widget all need Accessibility.
+
+Fix it once:
+
+1. **Settings > Apps > Simple Screen Lock**.
+2. Tap the **three dots** at the top right of the **App info** screen.
+3. Tap **Allow restricted settings**.
+4. Go back to **Accessibility** and turn **Simple Screen Lock** on.
+
+If the three dots are not there, open the **App info** screen from the app icon
+(long-press the icon > App info), then look for the three dots again.
+
+After you tap **Enable Accessibility**, the app tells you this step when it sees
+that Accessibility is still off. The setup screen also has the button
+**Allow Restricted Settings**, which opens the App info screen.
 
 ---
 
@@ -136,15 +162,21 @@ home screen **edit mode**. Tap **Widgets** there.
 Android 9 or newer is needed to lock from the widget. The widget works when
 Accessibility is on. If Accessibility is off, a tap opens the setup screen.
 
+A tap does not open the app window. The widget starts an invisible activity,
+locks, and closes. That is why it also works after a phone restart.
+
 ---
 
 ## 7 How to Use Shortcuts
 
 1. Long-press the **Simple Screen Lock** icon on your home screen or app drawer.
 2. Choose one:
-   - **Lock Screen** – locks now.
-   - **Lock with Vibration** – locks and vibrates.
-   - **Open Settings** – opens the settings screen. This is the only way in.
+   - **Lock Screen**: locks now.
+   - **Lock with Vibration**: locks and vibrates.
+   - **Open Settings**: opens the settings screen. This is the only way in.
+
+Shortcuts need Accessibility too. If nothing happens, do the restricted-setting
+fix in section 4.
 
 ---
 
@@ -194,10 +226,11 @@ works the same on a laptop and in GitHub Actions.
 
 ```
 app/src/main/java/com/simplescreenlock/app/
-  MainActivity.kt            one-tap lock + the "One Permission Needed" screen
+  MainActivity.kt            one-tap lock, setup screen, restricted-setting help
   LockAccessibilityService.kt the only service; also holds ScreenLocker
-  LockTileService.kt         Quick Settings tile "Lock Screen"
+  LockTileService.kt         Quick Settings tile Lock Screen
   LockWidgetProvider.kt      1x1 home screen widget
+  LockActivity.kt            invisible lock for the widget (no UI)
   LockNotificationHelper.kt  the silent notification
   SettingsActivity.kt        toggles, double-tap guide, About, Uninstall
   Prefs.kt                   the five saved toggles
