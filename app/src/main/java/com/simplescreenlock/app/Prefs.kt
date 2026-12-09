@@ -12,13 +12,14 @@ import androidx.core.app.NotificationManagerCompat
  */
 object Prefs {
 
-    private const val FILE = "simple_screen_lock_prefs"
+    private const val FILE = \"simple_screen_lock_prefs\"
 
-    private const val KEY_LOCK_ON_LAUNCH = "lock_on_launch"
-    private const val KEY_SHOW_NOTIFICATION = "show_notification"
-    private const val KEY_SHOW_TILE = "show_tile"
-    private const val KEY_VIBRATE = "vibrate_on_lock"
-    private const val KEY_SOUND = "play_lock_sound"
+    private const val KEY_LOCK_ON_LAUNCH = \"lock_on_launch\"
+    private const val KEY_SHOW_NOTIFICATION = \"show_notification\"
+    private const val KEY_SHOW_TILE = \"show_tile\"
+    private const val KEY_VIBRATE = \"vibrate_on_lock\"
+    private const val KEY_SOUND = \"play_lock_sound\"
+    private const val KEY_NOTIFICATIONS_ASKED = \"notifications_asked\"
 
     private fun store(context: Context): SharedPreferences =
         context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -52,6 +53,13 @@ object Prefs {
 
     fun setPlayLockSound(context: Context, value: Boolean) =
         store(context).edit().putBoolean(KEY_SOUND, value).apply()
+
+    /** True after the app asked once for the Android 13+ notification permission. */
+    fun notificationsAsked(context: Context): Boolean =
+        store(context).getBoolean(KEY_NOTIFICATIONS_ASKED, false)
+
+    fun setNotificationsAsked(context: Context, value: Boolean) =
+        store(context).edit().putBoolean(KEY_NOTIFICATIONS_ASKED, value).apply()
 
     /**
      * True when the user has switched our Accessibility service on.
