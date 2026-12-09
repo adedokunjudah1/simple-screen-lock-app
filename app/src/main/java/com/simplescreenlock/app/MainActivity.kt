@@ -17,8 +17,8 @@ import com.simplescreenlock.app.databinding.ActivityMainBinding
  * One-tap lock screen. Tapping the app icon locks the phone and closes the app.
  *
  * If Accessibility is not enabled yet, this activity shows the one-time
- * \"One Permission Needed\" setup screen, with the extra \"Allow restricted
- * settings\" step that Android 13 and newer add for apps installed from a file.
+ * permission screen, with the extra restricted-settings step that Android 13
+ * and newer add for apps installed from a file.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -80,7 +80,7 @@ class MainActivity : AppCompatActivity() {
             openAccessibilitySettings()
         }
 
-        // Opens the App info screen, where \"Allow restricted settings\" lives.
+        // Opens the App info screen, where Allow restricted settings lives.
         binding.buttonAllowRestricted.setOnClickListener {
             openAppInfo()
         }
@@ -106,7 +106,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** Explains the Android 13+ \"Restricted setting\" block and the fix. */
+    /** Explains the Android 13+ restricted-setting block and the fix. */
     private fun showRestrictedHelp() {
         if (isFinishing) return
 
@@ -124,7 +124,7 @@ class MainActivity : AppCompatActivity() {
             startActivity(
                 Intent(
                     Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                    Uri.fromParts(\"package\", packageName, null)
+                    Uri.fromParts("package", packageName, null)
                 )
             )
         } catch (e: Exception) {
@@ -179,14 +179,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
-        /** Action used by the notification and the \"Lock Screen\" shortcut. */
-        const val ACTION_LOCK = \"com.simplescreenlock.app.action.LOCK\"
+        /** Action used by the notification and the Lock Screen shortcut. */
+        const val ACTION_LOCK = "com.simplescreenlock.app.action.LOCK"
 
-        /** Action used by the \"Lock with Vibration\" shortcut. */
-        const val ACTION_LOCK_VIBRATE = \"com.simplescreenlock.app.action.LOCK_VIBRATE\"
+        /** Action used by the Lock with Vibration shortcut. */
+        const val ACTION_LOCK_VIBRATE = "com.simplescreenlock.app.action.LOCK_VIBRATE"
 
         /** Action used by the widget when Accessibility is off (open the app). */
-        const val ACTION_LOCK_TO_OPEN = \"com.simplescreenlock.app.action.LOCK_TO_OPEN\"
+        const val ACTION_LOCK_TO_OPEN = "com.simplescreenlock.app.action.LOCK_TO_OPEN"
 
         private const val REQUEST_NOTIFICATIONS = 7
     }
